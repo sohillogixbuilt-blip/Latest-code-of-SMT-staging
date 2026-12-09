@@ -1,0 +1,42 @@
+[{
+  "_id": {
+    "$oid": "663c7b89840ee636ecd2deee"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence": "Stem",
+  "morphological_incidence_uid": "MI.St",
+  "morphological_incidence_keywords": "",
+  "morphological_incidence_localization": [],
+  "morphological_incidence_images": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c7b98840ee636ecd2deef"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence": "Leaf",
+  "morphological_incidence_uid": "MI.Le",
+  "morphological_incidence_keywords": "",
+  "morphological_incidence_localization": [],
+  "morphological_incidence_images": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c7ba6840ee636ecd2def0"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence": "Leaf Tip",
+  "morphological_incidence_uid": "MI.LeTi",
+  "morphological_incidence_keywords": "",
+  "morphological_incidence_localization": [],
+  "morphological_incidence_images": [],
+  "__v": 0
+}]

@@ -1,0 +1,112 @@
+[{
+  "_id": {
+    "$oid": "663c985935a7b8042cd6245c"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b89840ee636ecd2deee",
+  "symptom_id": "663c7ee7cb0948256cb8ccc4",
+  "stress_name": "Yellow Stem Borer",
+  "stress_uid": "St.YSB",
+  "stress_keywords": "",
+  "stress_localization": [],
+  "stress_image": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c98b935a7b8042cd6245d"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b98840ee636ecd2deef",
+  "symptom_id": "663c80b5cb0948256cb8cccb",
+  "stress_name": "Rice Thrips",
+  "stress_uid": "St.RT",
+  "stress_keywords": "",
+  "stress_localization": [],
+  "stress_image": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c990935a7b8042cd6245e"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b98840ee636ecd2deef",
+  "symptom_id": "663c7f50cb0948256cb8ccc6",
+  "stress_name": "Armyworm",
+  "stress_uid": "St.Ar",
+  "stress_keywords": "",
+  "stress_localization": [],
+  "stress_image": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c994d35a7b8042cd6245f"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b98840ee636ecd2deef",
+  "symptom_id": "663c80f3cb0948256cb8cccc",
+  "stress_name": "Blast",
+  "stress_uid": "St.Bl",
+  "stress_keywords": "",
+  "stress_localization": [],
+  "stress_image": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c99c735a7b8042cd62460"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7ba6840ee636ecd2def0",
+  "symptom_id": "663c816acb0948256cb8ccce",
+  "stress_name": "Bacterial Leaf Blight",
+  "stress_uid": "St.BLB",
+  "stress_keywords": "",
+  "stress_localization": [],
+  "stress_image": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c9a2d35a7b8042cd62461"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b98840ee636ecd2deef",
+  "symptom_id": "663c7f8dcb0948256cb8ccc8",
+  "stress_name": "Brown Spot",
+  "stress_uid": "St.BS",
+  "stress_keywords": "",
+  "stress_localization": [],
+  "stress_image": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c9a7735a7b8042cd62462"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b98840ee636ecd2deef",
+  "symptom_id": "663c811fcb0948256cb8cccd",
+  "stress_name": "Rice Tungro Virus",
+  "stress_uid": "St.RTV",
+  "stress_keywords": "",
+  "stress_localization": [],
+  "stress_image": [],
+  "__v": 0
+}]

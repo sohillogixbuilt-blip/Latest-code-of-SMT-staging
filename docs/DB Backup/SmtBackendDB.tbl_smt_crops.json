@@ -1,0 +1,22 @@
+[{
+  "_id": {
+    "$oid": "663c74c1840ee636ecd2dee2"
+  },
+  "crop_type": "Seasonal",
+  "crop_type_uid": "",
+  "crop_type_keywords": "",
+  "crop_type_localization": [],
+  "crop_category": "Cereals",
+  "crop_category_uid": "",
+  "crop_category_keywords": "",
+  "crop_category_localization": [],
+  "crop": "Paddy",
+  "crop_uid": "Pa",
+  "crop_keywords": "Rice",
+  "crop_localization": [],
+  "season": "Rabi",
+  "season_uid": "Ra",
+  "season_keywords": "Winter",
+  "season_localization": [],
+  "__v": 0
+}]

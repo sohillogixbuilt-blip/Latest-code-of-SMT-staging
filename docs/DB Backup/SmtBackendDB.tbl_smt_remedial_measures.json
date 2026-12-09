@@ -1,0 +1,602 @@
+[{
+  "_id": {
+    "$oid": "663cb0e16253ef40345c8dab"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b89840ee636ecd2deee",
+  "symptom_id": "663c7ee7cb0948256cb8ccc4",
+  "stress_id": "663c985935a7b8042cd6245c",
+  "remedial_measure_name": "Bifenthrin 10 % EC",
+  "remedial_measure_uid": "RM1.YSB",
+  "remedial_measure_keywords": "",
+  "remedial_measure_localization": [],
+  "remedial_measure_image": [],
+  "dosage_details_gm_per_liter": {
+    "min": "",
+    "max": ""
+  },
+  "dosage_details_ml_per_liter": {
+    "min": "2",
+    "max": ""
+  },
+  "remedial_measure_brand_details": [
+    {
+      "brand_name": "Talstar",
+      "brand_uid": "TN1.RM1.YSB",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    },
+    {
+      "brand_name": "Hamada",
+      "brand_uid": "TN2.RM1.YSB",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    },
+    {
+      "brand_name": "Markar",
+      "brand_uid": "TN3.RM1.YSB",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663cb16d6253ef40345c8dac"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b89840ee636ecd2deee",
+  "symptom_id": "663c7ee7cb0948256cb8ccc4",
+  "stress_id": "663c985935a7b8042cd6245c",
+  "remedial_measure_name": "Cartap Hydrochloride 50 % SP",
+  "remedial_measure_uid": "RM2.YSB",
+  "remedial_measure_keywords": "",
+  "remedial_measure_localization": [],
+  "remedial_measure_image": [],
+  "dosage_details_gm_per_liter": {
+    "min": "2",
+    "max": ""
+  },
+  "dosage_details_ml_per_liter": {
+    "min": "",
+    "max": ""
+  },
+  "remedial_measure_brand_details": [
+    {
+      "brand_name": "Caldan 50 SP",
+      "brand_uid": "TN1.RM2.YSB",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    },
+    {
+      "brand_name": "Boregan - SP",
+      "brand_uid": "TN2.RM2.YSB",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663cb1da6253ef40345c8dad"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b89840ee636ecd2deee",
+  "symptom_id": "663c7ee7cb0948256cb8ccc4",
+  "stress_id": "663c985935a7b8042cd6245c",
+  "remedial_measure_name": "Flubendiamide 39.35 % w/w SC",
+  "remedial_measure_uid": "RM3.YSB",
+  "remedial_measure_keywords": "",
+  "remedial_measure_localization": [],
+  "remedial_measure_image": [],
+  "dosage_details_gm_per_liter": {
+    "min": "",
+    "max": ""
+  },
+  "dosage_details_ml_per_liter": {
+    "min": "2",
+    "max": ""
+  },
+  "remedial_measure_brand_details": [
+    {
+      "brand_name": "Fame",
+      "brand_uid": "TN1.RM3.YSB",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    },
+    {
+      "brand_name": "Fluben",
+      "brand_uid": "TN2.RM3.YSB",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    },
+    {
+      "brand_name": "Superzite",
+      "brand_uid": "TN3.RM3.YSB",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663cbbb16253ef40345c8dae"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b98840ee636ecd2deef",
+  "symptom_id": "663c80b5cb0948256cb8cccb",
+  "stress_id": "663c98b935a7b8042cd6245d",
+  "remedial_measure_name": "Fipronil 5% SC",
+  "remedial_measure_uid": "RM1.RT",
+  "remedial_measure_keywords": "",
+  "remedial_measure_localization": [],
+  "remedial_measure_image": [],
+  "dosage_details_gm_per_liter": {
+    "min": "2",
+    "max": ""
+  },
+  "dosage_details_ml_per_liter": {
+    "min": "",
+    "max": ""
+  },
+  "remedial_measure_brand_details": [
+    {
+      "brand_name": "Sonic Flo",
+      "brand_uid": "TN1.RM1.RT",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    },
+    {
+      "brand_name": "Regent",
+      "brand_uid": "TN2.RM1.RT",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    },
+    {
+      "brand_name": "Fax SC",
+      "brand_uid": "TN3.RM3.YSB",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663cbc166253ef40345c8daf"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b98840ee636ecd2deef",
+  "symptom_id": "663c80b5cb0948256cb8cccb",
+  "stress_id": "663c98b935a7b8042cd6245d",
+  "remedial_measure_name": "Lambda-cyhalothrin 05 % EC",
+  "remedial_measure_uid": "RM2.RT",
+  "remedial_measure_keywords": "",
+  "remedial_measure_localization": [],
+  "remedial_measure_image": [],
+  "dosage_details_gm_per_liter": {
+    "min": "",
+    "max": ""
+  },
+  "dosage_details_ml_per_liter": {
+    "min": "2",
+    "max": ""
+  },
+  "remedial_measure_brand_details": [
+    {
+      "brand_name": "Karate",
+      "brand_uid": "TN1.RM2.RT",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    },
+    {
+      "brand_name": "Reeva",
+      "brand_uid": "TN2.RM2.RT",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    },
+    {
+      "brand_name": "Judo Plus",
+      "brand_uid": "TN3.RM2.RT",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663cbcd96253ef40345c8db0"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b98840ee636ecd2deef",
+  "symptom_id": "663c7f50cb0948256cb8ccc6",
+  "stress_id": "663c990935a7b8042cd6245e",
+  "remedial_measure_name": "Lambda-cyhalothrin 5 % EC",
+  "remedial_measure_uid": "RM1.Ar",
+  "remedial_measure_keywords": "",
+  "remedial_measure_localization": [],
+  "remedial_measure_image": [],
+  "dosage_details_gm_per_liter": {
+    "min": "",
+    "max": ""
+  },
+  "dosage_details_ml_per_liter": {
+    "min": "2",
+    "max": ""
+  },
+  "remedial_measure_brand_details": [
+    {
+      "brand_name": "Karate",
+      "brand_uid": "TN1.RM1.Ar",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    },
+    {
+      "brand_name": "Reeva",
+      "brand_uid": "TN2.RM1.Ar",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    },
+    {
+      "brand_name": "Judo Plus",
+      "brand_uid": "TN3.RM1.Ar",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663cbdd76253ef40345c8db1"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b98840ee636ecd2deef",
+  "symptom_id": "663c80f3cb0948256cb8cccc",
+  "stress_id": "663c994d35a7b8042cd6245f",
+  "remedial_measure_name": "Tricyclazole75%WP",
+  "remedial_measure_uid": "RM1.Bl",
+  "remedial_measure_keywords": "",
+  "remedial_measure_localization": [],
+  "remedial_measure_image": [],
+  "dosage_details_gm_per_liter": {
+    "min": "2",
+    "max": ""
+  },
+  "dosage_details_ml_per_liter": {
+    "min": "",
+    "max": ""
+  },
+  "remedial_measure_brand_details": [
+    {
+      "brand_name": "Mantis",
+      "brand_uid": "TN1.RM1.Bl",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    },
+    {
+      "brand_name": "Beam",
+      "brand_uid": "TN2.RM1.Bl",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    },
+    {
+      "brand_name": "Saikin",
+      "brand_uid": "TN3.RM1.Bl",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663cbe8b6253ef40345c8db2"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b98840ee636ecd2deef",
+  "symptom_id": "663c80f3cb0948256cb8cccc",
+  "stress_id": "663c994d35a7b8042cd6245f",
+  "remedial_measure_name": "Tricyclazole 20.4% w/w + Azoxystrobin 6.8% w/w SC ",
+  "remedial_measure_uid": "RM2.Bl",
+  "remedial_measure_keywords": "",
+  "remedial_measure_localization": [],
+  "remedial_measure_image": [],
+  "dosage_details_gm_per_liter": {
+    "min": "",
+    "max": ""
+  },
+  "dosage_details_ml_per_liter": {
+    "min": "1",
+    "max": ""
+  },
+  "remedial_measure_brand_details": [
+    {
+      "brand_name": "Traizoxy",
+      "brand_uid": "TN1.RM2.Bl",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    },
+    {
+      "brand_name": "Trystrobin",
+      "brand_uid": "TN2.RM2.Bl",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663cbf096253ef40345c8db3"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7ba6840ee636ecd2def0",
+  "symptom_id": "663c816acb0948256cb8ccce",
+  "stress_id": "663c99c735a7b8042cd62460",
+  "remedial_measure_name": "Streptomycin sulfate 9% w/w + Tetracycline hydrochloride 1% w/w",
+  "remedial_measure_uid": "RM1.BLB",
+  "remedial_measure_keywords": "",
+  "remedial_measure_localization": [],
+  "remedial_measure_image": [],
+  "dosage_details_gm_per_liter": {
+    "min": "0.5",
+    "max": "0.75"
+  },
+  "dosage_details_ml_per_liter": {
+    "min": "",
+    "max": ""
+  },
+  "remedial_measure_brand_details": [
+    {
+      "brand_name": "Plantomycin",
+      "brand_uid": "TN1.RM1.BLB",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663cbf4e6253ef40345c8db4"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7ba6840ee636ecd2def0",
+  "symptom_id": "663c816acb0948256cb8ccce",
+  "stress_id": "663c99c735a7b8042cd62460",
+  "remedial_measure_name": "Kasugamycin",
+  "remedial_measure_uid": "RM2.BLB",
+  "remedial_measure_keywords": "",
+  "remedial_measure_localization": [],
+  "remedial_measure_image": [],
+  "dosage_details_gm_per_liter": {
+    "min": "2",
+    "max": ""
+  },
+  "dosage_details_ml_per_liter": {
+    "min": "",
+    "max": ""
+  },
+  "remedial_measure_brand_details": [
+    {
+      "brand_name": "Conika",
+      "brand_uid": "TN1.RM2.BLB",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663cbfbb6253ef40345c8db5"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b98840ee636ecd2deef",
+  "symptom_id": "663c7f8dcb0948256cb8ccc8",
+  "stress_id": "663c9a2d35a7b8042cd62461",
+  "remedial_measure_name": "Captan70%+ Hexaconazole5%WP",
+  "remedial_measure_uid": "RM1.BS",
+  "remedial_measure_keywords": "",
+  "remedial_measure_localization": [],
+  "remedial_measure_image": [],
+  "dosage_details_gm_per_liter": {
+    "min": "2",
+    "max": ""
+  },
+  "dosage_details_ml_per_liter": {
+    "min": "",
+    "max": ""
+  },
+  "remedial_measure_brand_details": [
+    {
+      "brand_name": "Taqat ",
+      "brand_uid": "TN1.RM1.BS",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663cc01a6253ef40345c8db6"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b98840ee636ecd2deef",
+  "symptom_id": "663c7f8dcb0948256cb8ccc8",
+  "stress_id": "663c9a2d35a7b8042cd62461",
+  "remedial_measure_name": "Hexaconazole 4% + Zineb 68% WP ",
+  "remedial_measure_uid": "RM2.BS",
+  "remedial_measure_keywords": "",
+  "remedial_measure_localization": [],
+  "remedial_measure_image": [],
+  "dosage_details_gm_per_liter": {
+    "min": "1",
+    "max": ""
+  },
+  "dosage_details_ml_per_liter": {
+    "min": "",
+    "max": ""
+  },
+  "remedial_measure_brand_details": [
+    {
+      "brand_name": "Avtar",
+      "brand_uid": "TN1.RM2.BS",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    },
+    {
+      "brand_name": "Wizor",
+      "brand_uid": "TN2.RM2.BS",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    },
+    {
+      "brand_name": "Merivon",
+      "brand_uid": "TN3.RM2.BS",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663cc0696253ef40345c8db7"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b98840ee636ecd2deef",
+  "symptom_id": "663c811fcb0948256cb8cccd",
+  "stress_id": "663c9a7735a7b8042cd62462",
+  "remedial_measure_name": "Fipronil 04 % + Thiamethoxam 04 % w/w SC",
+  "remedial_measure_uid": "RM1.RTV",
+  "remedial_measure_keywords": "",
+  "remedial_measure_localization": [],
+  "remedial_measure_image": [],
+  "dosage_details_gm_per_liter": {
+    "min": "",
+    "max": ""
+  },
+  "dosage_details_ml_per_liter": {
+    "min": "1.5",
+    "max": ""
+  },
+  "remedial_measure_brand_details": [
+    {
+      "brand_name": "Thianil",
+      "brand_uid": "TN1.RM1.RTV",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663cc0b96253ef40345c8db8"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b98840ee636ecd2deef",
+  "symptom_id": "663c811fcb0948256cb8cccd",
+  "stress_id": "663c9a7735a7b8042cd62462",
+  "remedial_measure_name": "Thiamethoxam 25% WG",
+  "remedial_measure_uid": "RM2.RTV",
+  "remedial_measure_keywords": "",
+  "remedial_measure_localization": [],
+  "remedial_measure_image": [],
+  "dosage_details_gm_per_liter": {
+    "min": "0.5",
+    "max": ""
+  },
+  "dosage_details_ml_per_liter": {
+    "min": "",
+    "max": ""
+  },
+  "remedial_measure_brand_details": [
+    {
+      "brand_name": "Actara",
+      "brand_uid": "TN1.RM2.RTV",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    },
+    {
+      "brand_name": "Renova",
+      "brand_uid": "TN2.RM2.RTV",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    },
+    {
+      "brand_name": "Anant ",
+      "brand_uid": "TN3.RM2.RTV",
+      "brand_keywords": "",
+      "brand_localization": [],
+      "brand_image": []
+    }
+  ],
+  "__v": 0
+}]

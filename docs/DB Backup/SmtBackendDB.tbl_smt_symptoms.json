@@ -1,0 +1,231 @@
+[{
+  "_id": {
+    "$oid": "663c7ee7cb0948256cb8ccc4"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b89840ee636ecd2deee",
+  "parent_id": "",
+  "symptom_type": null,
+  "symptom_name": "Dead Heart",
+  "symptom_uid": "PSyN.DH",
+  "symptom_keywords": "",
+  "symptom_localization": [],
+  "symptom_description": "The rice plant's main stem will die and turn yellow or brown.",
+  "symptom_description_uid": "PSyD.DH",
+  "symptom_description_keywords": "",
+  "symptom_description_localization": [],
+  "symptom_image": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c7f37cb0948256cb8ccc5"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b98840ee636ecd2deef",
+  "parent_id": "",
+  "symptom_type": null,
+  "symptom_name": "White Streaks",
+  "symptom_uid": "PSyN.WS",
+  "symptom_keywords": "",
+  "symptom_localization": [],
+  "symptom_description": "White colored or silvery streaks on leaves",
+  "symptom_description_uid": "PSyD.WS",
+  "symptom_description_keywords": "",
+  "symptom_description_localization": [],
+  "symptom_image": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c7f50cb0948256cb8ccc6"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b98840ee636ecd2deef",
+  "parent_id": "",
+  "symptom_type": null,
+  "symptom_name": "Defoliation ",
+  "symptom_uid": "PSyN.De",
+  "symptom_keywords": "",
+  "symptom_localization": [],
+  "symptom_description": "Caterpillars will eat the leaves from the edges towards the main vein.",
+  "symptom_description_uid": "PSyD.De",
+  "symptom_description_keywords": "",
+  "symptom_description_localization": [],
+  "symptom_image": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c7f67cb0948256cb8ccc7"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b98840ee636ecd2deef",
+  "parent_id": "",
+  "symptom_type": null,
+  "symptom_name": "Spindle Spots ",
+  "symptom_uid": "PSyN.SS",
+  "symptom_keywords": "",
+  "symptom_localization": [],
+  "symptom_description": "Eye shaped spots with brown margin and whitish grey centre",
+  "symptom_description_uid": "PSyD.SS",
+  "symptom_description_keywords": "",
+  "symptom_description_localization": [],
+  "symptom_image": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c7f8dcb0948256cb8ccc8"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b98840ee636ecd2deef",
+  "parent_id": "",
+  "symptom_type": null,
+  "symptom_name": "Circular Spots",
+  "symptom_uid": "PSyN.CS",
+  "symptom_keywords": "",
+  "symptom_localization": [],
+  "symptom_description": "Leaves and sheath have scattered brown spots, round or oval, with a gray center and brown border.",
+  "symptom_description_uid": "PSyD.CS",
+  "symptom_description_keywords": "",
+  "symptom_description_localization": [],
+  "symptom_image": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c7fa7cb0948256cb8ccc9"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b98840ee636ecd2deef",
+  "parent_id": "",
+  "symptom_type": null,
+  "symptom_name": "Chlorosis",
+  "symptom_uid": "PSyN.Ch",
+  "symptom_keywords": "",
+  "symptom_localization": [],
+  "symptom_description": "Leaves have patches that look rusty and turn yellow in color.",
+  "symptom_description_uid": "PSyD.Ch",
+  "symptom_description_keywords": "",
+  "symptom_description_localization": [],
+  "symptom_image": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c7fc8cb0948256cb8ccca"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7ba6840ee636ecd2def0",
+  "parent_id": "",
+  "symptom_type": null,
+  "symptom_name": "Leaf Browning",
+  "symptom_uid": "PSyN.LB",
+  "symptom_keywords": "",
+  "symptom_localization": [],
+  "symptom_description": "The tips and edges of leaves will turn dull green and watery, or have yellow spots.",
+  "symptom_description_uid": "PSyD.LB",
+  "symptom_description_keywords": "",
+  "symptom_description_localization": [],
+  "symptom_image": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c80b5cb0948256cb8cccb"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b98840ee636ecd2deef",
+  "parent_id": "663c7f37cb0948256cb8ccc5",
+  "symptom_type": null,
+  "symptom_name": "Leaf Rolling",
+  "symptom_uid": "SSyN.LR",
+  "symptom_keywords": "",
+  "symptom_localization": [],
+  "symptom_description": "Rolling and drying of the leaf tips. ",
+  "symptom_description_uid": "SSyD.LR",
+  "symptom_description_keywords": "",
+  "symptom_description_localization": [],
+  "symptom_image": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c80f3cb0948256cb8cccc"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b98840ee636ecd2deef",
+  "parent_id": "663c7f67cb0948256cb8ccc7",
+  "symptom_type": null,
+  "symptom_name": "Node Blackening",
+  "symptom_uid": "SSyN.NB",
+  "symptom_keywords": "",
+  "symptom_localization": [],
+  "symptom_description": "The joints/ nodes of rice stalks will turn black and drying up",
+  "symptom_description_uid": "SSyD.NB",
+  "symptom_description_keywords": "",
+  "symptom_description_localization": [],
+  "symptom_image": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c811fcb0948256cb8cccd"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7b98840ee636ecd2deef",
+  "parent_id": "663c7fa7cb0948256cb8ccc9",
+  "symptom_type": null,
+  "symptom_name": "Leaf Twisting",
+  "symptom_uid": "SSyN.LT",
+  "symptom_keywords": "",
+  "symptom_localization": [],
+  "symptom_description": "Leaves become twisted",
+  "symptom_description_uid": "SSyD.LT",
+  "symptom_description_keywords": "",
+  "symptom_description_localization": [],
+  "symptom_image": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c816acb0948256cb8ccce"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "primary_phenostage_id": "663c7897840ee636ecd2dee4",
+  "secondary_phenostage_id": "",
+  "morphological_incidence_id": "663c7ba6840ee636ecd2def0",
+  "parent_id": "663c7fc8cb0948256cb8ccca",
+  "symptom_type": null,
+  "symptom_name": "Wilting",
+  "symptom_uid": "SSyN.Wi",
+  "symptom_keywords": "",
+  "symptom_localization": [],
+  "symptom_description": "Wilting of leaf",
+  "symptom_description_uid": "SSyD.Wi",
+  "symptom_description_keywords": "",
+  "symptom_description_localization": [],
+  "symptom_image": [],
+  "__v": 0
+}]

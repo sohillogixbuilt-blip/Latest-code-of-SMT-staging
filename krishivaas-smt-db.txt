@@ -1,0 +1,136 @@
+1] tbl_crops : 
+--------------------------------
+- "crop_type":"",
+- "crop_type_uid":"",
+- "crop_type_keywords":"",
+- "crop_type_localization":"",
+- "crop_category":"",
+- "crop_category_uid":"",
+- "crop_category_keywords":"",
+- "crop_category_localization":"",
+- "crop":"",
+- "crop_uid":"",
+- "crop_keywords":"",
+- "crop_localization":"",
+- "season":"",
+- "season_uid":"",
+- "season_keywords":"",
+- "season_localization":"",
+- "duration":"",
+- "duration_uid":"",
+- "duration_keywords":"",
+- "duration_localization":"",
+- "variety":"",
+- "variety_uid":"",
+- "variety_keywords":"",
+- "variety_localization":""
+
+2] tbl_primary_phenostage : 
+--------------------------------
+- crop_id 
+- start_day 
+- end_day
+- phenostage
+- phenostage_uid
+- phenostage_keywords
+- phenostage_localization
+
+3] tbl_secondary_phenostage : 
+--------------------------------
+- crop_id 
+- primary_phenostage_id
+- start_day 
+- end_day
+- phenostage
+- phenostage_uid
+- phenostage_keywords
+- phenostage_localization
+
+4] tbl_morphological_incidence : 
+--------------------------------
+- crop_id 
+- primary_phenostage_id
+- secondary_phenostage_id
+- morphological_incidence 
+- morphological_incidence_uid 
+- morphological_incidence_keywords
+- morphological_incidence_localization
+- morphological_incidence_images :  [
+                                        {
+                                            image_name,
+                                            image_path
+                                        }
+                                    ]
+
+5] tbl_symptoms : 
+--------------------------------
+- crop_id 
+- primary_phenostage_id
+- secondary_phenostage_id
+- morphological_incidence_id
+- symptom_type [Primary, secondary, tertiary, quanternary, quinary etc...]
+- parent_id [For Primary parent_id should be "parent" and for secondary onwards it should be the id of the symptom]
+- symptom_name
+- symptom_description
+- symptom_uid 
+- symptom_keywords
+- symptom_localization
+- symptom_image :   [
+                        {
+                            image_name,
+                            image_path
+                        }
+                    ]
+
+6] tbl_stress : 
+--------------------------------
+- crop_id 
+- primary_phenostage_id
+- secondary_phenostage_id
+- morphological_incidence_id
+- symptom_id 
+- stress_name
+- stress_uid
+- stress_keywords
+- stress_localization
+- stress_image :    [
+                        {
+                            image_name,
+                            image_path
+                        }
+                    ]
+
+7] tbl_remedial_measure : 
+--------------------------------
+- crop_id 
+- primary_phenostage_id
+- secondary_phenostage_id
+- morphological_incidence_id
+- symptom_id 
+- stress_id 
+- remedial_measure_name
+- remedial_measure_uid 
+- remedial_measure_keywords
+- remedial_measure_localization
+- remedial_measure_image :  [
+                                {
+                                    image_name,
+                                    image_path
+                                }
+                            ]
+- remedial_measure_brand_wise_dosage_details :  [    
+                                                    {
+                                                        - brand_name 
+                                                        - brand_uid 
+                                                        - brand_keywords 
+                                                        - brand_localization
+                                                        - brand_image : [
+                                                                            {
+                                                                                image_name,
+                                                                                image_path
+                                                                            }
+                                                                        ]
+                                                        - dosage_details_gm_per_liter : { min: "", max: "" } 
+                                                        - dosage_details_ml_per_liter : { min: "", max: "" } 
+                                                    }
+                                                ]

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Process Transaction Dashboard</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            border: 1px solid #ddd;
+            padding: 5px;
+            text-align: center;
+            background-color: #f4f4f4;
+            font-size: 14px;
+        }
+        
+        .transdetails1 {
+            font-size: 13px;
+            line-height: 15px;
+            height: 50px;
+        }
+        
+        .transdetails2 {
+            font-size: 13px;
+            line-height: 15px;
+            height: 60px;
+        }
+        
+        .transdetails3 {
+            font-size: 13px;
+            line-height: 15px;
+            height: 60px;
+            text-align: left;
+        }
+        
+        .transdetails4 {
+            font-size: 13px;
+            line-height: 15px;
+        }
+        
+        td {
+            vertical-align: top;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        .invocation-value-true {
+            color: green;
+        }
+        
+        .invocation-value-false {
+            color: red;
+        }
+    </style>
+</head>
+
+<body style="font-family: Arial, sans-serif;margin: 20px;">
+    <h1 style="text-align: center;">Process Transaction Dashboard :
+        <%= app_crop_id %>
+    </h1>
+
+
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th style="width:5%">Invocation Details</th>
+                <th style="width:60%" colspan="5">Transaction Details</th>
+                <th style="width:35%">Remark Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% data.forEach(item => { %>
+                <tr style="vertical-align: top;">
+                    <td style="text-align: center;">
+                        <p><strong>Date : </strong><span class="invocation-value-true"><%= item.date %></span></p>
+                        <p><strong>Reference-ID : </strong><span class="invocation-value-true"><%= item.reference_id %></span></p>
+                        <p><strong>Ch-Refer-Date : </strong><span class="invocation-value-true"><%= item.ch_refer_date %></span></p>
+                        <p><strong>App Type : </strong><span class="invocation-value-true"><%= item.app_type %></span></p>
+                        <% if(item.lat_long != null) {
+                                %>
+                            <table border="1">
+                                <thead>
+                                    <th colspan="2">Lat-Long Details</th>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>speed</td>
+                                        <td>
+                                            <%= item.lat_long.speed %>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>heading</td>
+                                        <td>
+                                            <%= item.lat_long.heading %>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>altitude</td>
+                                        <td>
+                                            <%= item.lat_long.altitude %>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>accuracy</td>
+                                        <td>
+                                            <%= item.lat_long.accuracy %>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>longitude</td>
+                                        <td>
+                                            <%= item.lat_long.longitude %>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>altitudeAccuracy</td>
+                                        <td>
+                                            <%= item.lat_long.altitudeAccuracy %>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>latitude</td>
+                                        <td>
+                                            <%= item.lat_long.latitude %>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <%
+                            } else {
+                                %>
+                                <span class="invocation-value-false">No Lat-Long available</span>
+                                <%
+                            } %>
+                    </td>
+                    <% if (item.pt_data && item.pt_data.length > 0) {
+
+                        %>
+                        <% item.pt_data.forEach(item1 => { %>
+
+                            <% if(item1.selection.length) {
+                                %>
+                                <% if(item1.process_count == 1) {
+                            %>
+                                    <td style="text-align: center;">
+                                        <div><img src="<%= item1.selection[0].image.image_path %>" alt="" width="50"></div>
+                                        <div class="transdetails1"><strong>Plant Part Affected</strong></div>
+                                        <div class="transdetails2"><strong>[1] Selection: </strong><span><%= item1.selection[0].name %></span></div>
+                                        <div class="transdetails3"><strong>Created Date: </strong><span><%= item1.created_at_readable %></span></div>
+                                    </td>
+                                    <%
+                        } else if(item1.process_count == 2) {
+                            %>
+                                        <td style="text-align: center;">
+                                            <div><img src="<%= item1.selection[0].image.image_path %>" alt="" width="50"></div>
+                                            <div class="transdetails1"><strong>Symptom</strong></div>
+                                            <div class="transdetails2"><strong>[2] Selection: </strong><span><%= item1.selection[0].name %></span></div>
+                                            <div class="transdetails3"><strong>Created Date: </strong><span><%= item1.created_at_readable %></span></div>
+                                        </td>
+                                        <%
+                        } else if(item1.process_count == 3) {
+                            %>
+                                            <td style="text-align: center;">
+                                                <div><img src="<%= item1.selection[0].image.image_path %>" alt="" width="50"></div>
+                                                <div class="transdetails1"><strong>Secondary Symptom</strong></div>
+                                                <div class="transdetails2"><strong>[3] Selection: </strong><span><%= item1.selection[0].name %></span></div>
+                                                <div class="transdetails3"><strong>Created Date:  </strong><span><%= item1.created_at_readable %></span></div>
+                                            </td>
+                                            <%
+                        } else if(item1.process_count == 4) {
+                            %>
+                                                <td style="text-align: center;">
+                                                    <div><img src="<%= item1.selection[0].image.image_path %>" alt="" width="50"></div>
+                                                    <div class="transdetails1"><strong>Most Probable Pest / Disease</strong></div>
+                                                    <div class="transdetails2"><strong>[4] Selection: </strong><span><%= item1.selection[0].name %></span></div>
+                                                    <div class="transdetails3"><strong>Created Date:  </strong><span><%= item1.created_at_readable %></span></div>
+                                                </td>
+                                                <%
+                        } else if(item1.process_count == 5) {
+                            %>
+                                                    <td>
+                                                        <table border="1">
+                                                            <thead>
+                                                                <th>Remedial Measures</th>
+                                                                <th>Brand Details</th>
+                                                            </thead>
+                                                            <tbody>
+                                                                <% item1.selection.forEach(rm_item => { %>
+                                                                    <tr>
+                                                                        <td>
+                                                                            <div class="transdetails1">
+                                                                                <%= rm_item.rm_name %>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <table border="1">
+                                                                                <thead>
+                                                                                    <th>Name</th>
+                                                                                    <th>Image</th>
+                                                                                </thead>
+                                                                                <tbody>
+                                                                                    <% rm_item.rm_brand_details.forEach(rm_brand => {
+                                                                                    %>
+                                                                                        <tr>
+                                                                                            <td>
+                                                                                                <div class="transdetails1">
+                                                                                                    <%= rm_brand.rm_brand_name %>
+                                                                                                </div>
+                                                                                            </td>
+                                                                                            <td>
+                                                                                                <img src="<%= rm_brand.rm_brand_image.image_path %>" alt="" width="75">
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                        <%
+                                                                                }) %>
+                                                                                </tbody>
+                                                                            </table>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <% }); %>
+                                                            </tbody>
+                                                        </table>
+                                                    </td>
+                                                    <%
+                        } else {
+                            %>
+                                                        <td>&nbsp;</td>
+                                                        <%
+                        } %>
+                                                            <%
+                            } else {
+                                %>
+
+                                                                <!-- Check PT-Data Length -->
+                                                                item.pt_data.length
+
+                                                                <%   
+                            } %>
+
+                                                                    <% }); %>
+                                                                        <%
+
+                    } else {
+                        %>
+                                                                            <td colspan="5">No Process Transaction Data found</td>
+                                                                            <%
+                    } %>
+
+
+
+
+                                                                                <td>
+                                                                                    <% if (item.remark_data && item.remark_data.length > 0) { %>
+                                                                                        <% item.remark_data.forEach(remark => { %>
+                                                                                            <div>
+                                                                                                <ul>
+                                                                                                    <% remark.remark_with_images.forEach(image => { %>
+                                                                                                        <li>
+                                                                                                            <div class="transdetails4">
+                                                                                                                <p>Type:
+                                                                                                                    <%= image.type %>
+                                                                                                                </p>
+                                                                                                                <p>URL:
+                                                                                                                    <a href="<%= image.url %>" target="_blank">
+                                                                                                                        <%= image.url %>
+                                                                                                                    </a>
+                                                                                                                </p>
+                                                                                                                <p>Face Direction:
+                                                                                                                    <%= image.face_direction %>
+                                                                                                                </p>
+                                                                                                                <p>File Remark:
+                                                                                                                    <%= image.file_remark %>
+                                                                                                                </p>
+                                                                                                                <p>Geo Tagging:
+                                                                                                                    <%= image.geo_tagging %>
+                                                                                                                </p>
+                                                                                                            </div>
+                                                                                                        </li>
+
+                                                                                                        <%});%>
+
+                                                                                                </ul>
+                                                                                                <div class="transdetails1"><strong>Additional Remarks</strong></div>
+                                                                                                <ul>
+                                                                                                    <% remark.additional_remark.forEach(add_remark => { %>
+                                                                                                        <% if(add_remark != "") {
+                                                                                    %>
+                                                                                                            <li>
+                                                                                                                <div class="transdetails1">
+                                                                                                                    <%= add_remark %>
+                                                                                                                </div>
+
+                                                                                                            </li>
+                                                                                                            <%
+                                                                                } %>
+                                                                                                                <%});%>
+                                                                                                </ul>
+
+                                                                                                <div class="transdetails1"><strong>Created Date : </strong><span><%= (remark.created_at_readable == null) ? remark.created_at : remark.created_at_readable %></span></div>
+                                                                                            </div>
+
+                                                                                            <%});%>
+
+                                                                                                <% } else { %>
+                                                                                                    No Remarks Data found
+                                                                                                    <% } %>
+                                                                                </td>
+                </tr>
+                <% }); %>
+        </tbody>
+    </table>
+</body>
+
+</html>

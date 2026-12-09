@@ -1,0 +1,400 @@
+[{
+  "_id": {
+    "$oid": "663c7897840ee636ecd2dee4"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "phenostage": "Germination",
+  "phenostage_uid": "Ph0",
+  "phenostage_keywords": "",
+  "phenostage_localization": [],
+  "duration_data": [
+    {
+      "duration": "Short",
+      "duration_uid": "SD",
+      "duration_keywords": "",
+      "start": "1",
+      "end": "10",
+      "tharmal_days": "10",
+      "tharmal_units": ""
+    },
+    {
+      "duration": "medium",
+      "duration_uid": "MD",
+      "duration_keywords": "",
+      "start": "1",
+      "end": "7",
+      "tharmal_days": "7",
+      "tharmal_units": ""
+    },
+    {
+      "duration": "long",
+      "duration_uid": "LO",
+      "duration_keywords": "",
+      "start": "1",
+      "end": "10",
+      "tharmal_days": "10",
+      "tharmal_units": ""
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c78de840ee636ecd2dee5"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "phenostage": "Leaf development",
+  "phenostage_uid": "Ph1",
+  "phenostage_keywords": "",
+  "phenostage_localization": [],
+  "duration_data": [
+    {
+      "duration": "Short",
+      "duration_uid": "SD",
+      "duration_keywords": "",
+      "start": "11",
+      "end": "30",
+      "tharmal_days": "20",
+      "tharmal_units": ""
+    },
+    {
+      "duration": "medium",
+      "duration_uid": "MD",
+      "duration_keywords": "",
+      "start": "8",
+      "end": "32",
+      "tharmal_days": "25",
+      "tharmal_units": ""
+    },
+    {
+      "duration": "long",
+      "duration_uid": "LO",
+      "duration_keywords": "",
+      "start": "11",
+      "end": "30",
+      "tharmal_days": "20",
+      "tharmal_units": ""
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c7949840ee636ecd2dee6"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "phenostage": "Tillering",
+  "phenostage_uid": "Ph2",
+  "phenostage_keywords": "",
+  "phenostage_localization": [],
+  "duration_data": [
+    {
+      "duration": "Short",
+      "duration_uid": "SD",
+      "duration_keywords": "",
+      "start": "31",
+      "end": "45",
+      "tharmal_days": "15",
+      "tharmal_units": ""
+    },
+    {
+      "duration": "medium",
+      "duration_uid": "MD",
+      "duration_keywords": "",
+      "start": "33",
+      "end": "52",
+      "tharmal_days": "20",
+      "tharmal_units": ""
+    },
+    {
+      "duration": "long",
+      "duration_uid": "LO",
+      "duration_keywords": "",
+      "start": "31",
+      "end": "75",
+      "tharmal_days": "45",
+      "tharmal_units": ""
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c798a840ee636ecd2dee7"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "phenostage": "Stem elongation",
+  "phenostage_uid": "Ph3",
+  "phenostage_keywords": "",
+  "phenostage_localization": [],
+  "duration_data": [
+    {
+      "duration": "Short",
+      "duration_uid": "SD",
+      "duration_keywords": "",
+      "start": "46",
+      "end": "60",
+      "tharmal_days": "15",
+      "tharmal_units": ""
+    },
+    {
+      "duration": "medium",
+      "duration_uid": "MD",
+      "duration_keywords": "",
+      "start": "53",
+      "end": "62",
+      "tharmal_days": "10",
+      "tharmal_units": ""
+    },
+    {
+      "duration": "long",
+      "duration_uid": "LO",
+      "duration_keywords": "",
+      "start": "76",
+      "end": "90",
+      "tharmal_days": "15",
+      "tharmal_units": ""
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c79c6840ee636ecd2dee8"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "phenostage": "Booting",
+  "phenostage_uid": "Ph4",
+  "phenostage_keywords": "",
+  "phenostage_localization": [],
+  "duration_data": [
+    {
+      "duration": "Short",
+      "duration_uid": "SD",
+      "duration_keywords": "",
+      "start": "61",
+      "end": "70",
+      "tharmal_days": "10",
+      "tharmal_units": ""
+    },
+    {
+      "duration": "medium",
+      "duration_uid": "MD",
+      "duration_keywords": "",
+      "start": "63",
+      "end": "77",
+      "tharmal_days": "15",
+      "tharmal_units": ""
+    },
+    {
+      "duration": "long",
+      "duration_uid": "LO",
+      "duration_keywords": "",
+      "start": "91",
+      "end": "100",
+      "tharmal_days": "10",
+      "tharmal_units": ""
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c7a07840ee636ecd2dee9"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "phenostage": "Inflorescence emergence and heading",
+  "phenostage_uid": "Ph5",
+  "phenostage_keywords": "",
+  "phenostage_localization": [],
+  "duration_data": [
+    {
+      "duration": "Short",
+      "duration_uid": "SD",
+      "duration_keywords": "",
+      "start": "71",
+      "end": "75",
+      "tharmal_days": "5",
+      "tharmal_units": ""
+    },
+    {
+      "duration": "medium",
+      "duration_uid": "MD",
+      "duration_keywords": "",
+      "start": "78",
+      "end": "92",
+      "tharmal_days": "15",
+      "tharmal_units": ""
+    },
+    {
+      "duration": "long",
+      "duration_uid": "LO",
+      "duration_keywords": "",
+      "start": "101",
+      "end": "105",
+      "tharmal_days": "5",
+      "tharmal_units": ""
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c7a53840ee636ecd2deea"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "phenostage": "Flowering and anthesis",
+  "phenostage_uid": "Ph6",
+  "phenostage_keywords": "",
+  "phenostage_localization": [],
+  "duration_data": [
+    {
+      "duration": "Short",
+      "duration_uid": "SD",
+      "duration_keywords": "",
+      "start": "76",
+      "end": "80",
+      "tharmal_days": "5",
+      "tharmal_units": ""
+    },
+    {
+      "duration": "medium",
+      "duration_uid": "MD",
+      "duration_keywords": "",
+      "start": "93",
+      "end": "102",
+      "tharmal_days": "10",
+      "tharmal_units": ""
+    },
+    {
+      "duration": "long",
+      "duration_uid": "LO",
+      "duration_keywords": "",
+      "start": "106",
+      "end": "110",
+      "tharmal_days": "5",
+      "tharmal_units": ""
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c7a98840ee636ecd2deeb"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "phenostage": "Grain filling",
+  "phenostage_uid": "Ph7",
+  "phenostage_keywords": "",
+  "phenostage_localization": [],
+  "duration_data": [
+    {
+      "duration": "Short",
+      "duration_uid": "SD",
+      "duration_keywords": "",
+      "start": "81",
+      "end": "110",
+      "tharmal_days": "30",
+      "tharmal_units": ""
+    },
+    {
+      "duration": "medium",
+      "duration_uid": "MD",
+      "duration_keywords": "",
+      "start": "103",
+      "end": "127",
+      "tharmal_days": "25",
+      "tharmal_units": ""
+    },
+    {
+      "duration": "long",
+      "duration_uid": "LO",
+      "duration_keywords": "",
+      "start": "111",
+      "end": "160",
+      "tharmal_days": "50",
+      "tharmal_units": ""
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c7ad5840ee636ecd2deec"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "phenostage": "Maturity",
+  "phenostage_uid": "Ph8",
+  "phenostage_keywords": "",
+  "phenostage_localization": [],
+  "duration_data": [
+    {
+      "duration": "Short",
+      "duration_uid": "SD",
+      "duration_keywords": "",
+      "start": "111",
+      "end": "120",
+      "tharmal_days": "10",
+      "tharmal_units": ""
+    },
+    {
+      "duration": "medium",
+      "duration_uid": "MD",
+      "duration_keywords": "",
+      "start": "128",
+      "end": "140",
+      "tharmal_days": "13",
+      "tharmal_units": ""
+    },
+    {
+      "duration": "long",
+      "duration_uid": "LO",
+      "duration_keywords": "",
+      "start": "161",
+      "end": "170",
+      "tharmal_days": "10",
+      "tharmal_units": ""
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "663c7b0a840ee636ecd2deed"
+  },
+  "crop_id": "663c74c1840ee636ecd2dee2",
+  "phenostage": "Senescence",
+  "phenostage_uid": "Ph9",
+  "phenostage_keywords": "",
+  "phenostage_localization": [],
+  "duration_data": [
+    {
+      "duration": "Short",
+      "duration_uid": "SD",
+      "duration_keywords": "",
+      "start": "0",
+      "end": "0",
+      "tharmal_days": "0",
+      "tharmal_units": ""
+    },
+    {
+      "duration": "medium",
+      "duration_uid": "MD",
+      "duration_keywords": "",
+      "start": "0",
+      "end": "0",
+      "tharmal_days": "0",
+      "tharmal_units": ""
+    },
+    {
+      "duration": "long",
+      "duration_uid": "LO",
+      "duration_keywords": "",
+      "start": "0",
+      "end": "0",
+      "tharmal_days": "0",
+      "tharmal_units": ""
+    }
+  ],
+  "__v": 0
+}]
