@@ -8021,6 +8021,10 @@ const importExternalInfluencersDataCsvWeb = async (req, res) => {
     try {
 
         const { crop_id } = req.body;
+        const rawAczId = req.body.acz_id;
+        const parsedAczId = (rawAczId !== undefined && rawAczId !== null && rawAczId !== '' && rawAczId !== 'null' && rawAczId !== 'undefined' && !Number.isNaN(Number(rawAczId)) && Number(rawAczId) >= 0)
+            ? Number(rawAczId)
+            : null;
         let validationErrors = [];
         const objectsToInsert = [];
 
@@ -8081,10 +8085,23 @@ const importExternalInfluencersDataCsvWeb = async (req, res) => {
 
                     if (externalinfluencersBody.phenostage && externalinfluencersBody.phenostage.trim() != '') {
                         const phenoStr = externalinfluencersBody.phenostage.trim();
-                        const getPhenostageData = await smtPrimaryPhenostageModel.findOne({
-                            crop_id,
-                            phenostage: { $regex: new RegExp(`^${escapeRegex(phenoStr)}$`, 'i') }
-                        });
+                        const phenoRegex = new RegExp(`^${escapeRegex(phenoStr)}$`, 'i');
+                        let getPhenostageData = null;
+                        if (parsedAczId !== null) {
+                            getPhenostageData = await smtPrimaryPhenostageModel.findOne({
+                                crop_id,
+                                acz_id: parsedAczId,
+                                is_deleted: { $ne: true },
+                                phenostage: { $regex: phenoRegex }
+                            });
+                        }
+                        if (!getPhenostageData) {
+                            getPhenostageData = await smtPrimaryPhenostageModel.findOne({
+                                crop_id,
+                                is_deleted: { $ne: true },
+                                phenostage: { $regex: phenoRegex }
+                            });
+                        }
 
                         if (!getPhenostageData) {
                             validationErrors.push(
@@ -8113,9 +8130,14 @@ const importExternalInfluencersDataCsvWeb = async (req, res) => {
                                 objectsToInsert.push({ ...ei_main_obj });
                             }
 
+                            const rowAczId = parsedAczId !== null
+                                ? parsedAczId
+                                : (getPhenostageData.acz_id !== undefined && getPhenostageData.acz_id !== null ? Number(getPhenostageData.acz_id) : null);
+
                             // create new object
                             ei_main_obj = {
                                 crop_id: crop_id,
+                                acz_id: rowAczId,
                                 primary_phenostage_id: primary_phenostage_id,
                                 primary_phenostage_name: externalinfluencersBody.phenostage,
                                 secondary_phenostage_id: secondary_phenostage_id || null,
@@ -8232,10 +8254,11 @@ const importExternalInfluencersDataCsvWeb = async (req, res) => {
                     });
                 }
 
-                // DELETE OLD EXTERNAL INFLUENCERS DATA FOR THIS CROP (only after validation passes)
-                await smtExternalInfluencersModel.deleteMany({
-                    crop_id: crop_id
-                });
+                // DELETE OLD EXTERNAL INFLUENCERS DATA FOR THIS CROP + ACZ (only after validation passes)
+                const deleteFilter = parsedAczId !== null
+                    ? { crop_id: crop_id, acz_id: parsedAczId }
+                    : { crop_id: crop_id, $or: [{ acz_id: null }, { acz_id: 0 }, { acz_id: { $exists: false } }] };
+                await smtExternalInfluencersModel.deleteMany(deleteFilter);
 
                 if (objectsToInsert.length) {
                     await smtExternalInfluencersModel.insertMany(objectsToInsert);
