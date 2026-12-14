@@ -1028,8 +1028,12 @@ const importMorphologicalIncidenceDataCsvWeb = async (req, res) => {
         }
         let errors = [];
         let bulkData = [];
-        // Pre-fetch all phenostages for this crop to resolve phenostages per season fast and accurately
-        const allCropPhenostages = await smtPrimaryPhenostageModel.find({ crop_id: crop_id }).lean();
+        // Pre-fetch active phenostages for this crop (scoped to ACZ when provided)
+        const phenoFilter = { crop_id: crop_id, is_deleted: { $ne: true } };
+        if (acz_id) {
+            phenoFilter.$or = [{ acz_id: Number(acz_id) }, { acz_id: null }, { acz_id: { $exists: false } }];
+        }
+        const allCropPhenostages = await smtPrimaryPhenostageModel.find(phenoFilter).lean();
         // Helper to match phenostage for a specific season
         const findPhenostageForSeason = (name, seasonId, acz) => {
             if (!name) return null;
@@ -1224,7 +1228,7 @@ const importMorphologicalIncidenceDataCsvWeb = async (req, res) => {
         }
         // ✅ STEP 4: INSERT ALL
         if (bulkData.length > 0) {
-            await smtMorphologicalIncidenceModel.insertMany(bulkData);
+            await smtMorphologicalIncidenceModel.insertMany(bulkData, { ordered: false });
         }
         return res.send({
             status: 200,
@@ -5665,6 +5669,69 @@ const importSymptomsDataCsvWeb = async (req, res) => {
             }
         }
 
+        // Pre-fetch phenostages & MIs for this crop once (eliminates N+1 queries inside row × season loop)
+        const phenoPreloadFilter = { crop_id, is_deleted: { $ne: true } };
+        const miPreloadFilter = { crop_id, is_deleted: { $ne: true } };
+        if (acz_id) {
+            phenoPreloadFilter.$or = [{ acz_id: Number(acz_id) }, { acz_id: null }, { acz_id: { $exists: false } }];
+            miPreloadFilter.$or = [{ acz_id: Number(acz_id) }, { acz_id: null }, { acz_id: { $exists: false } }];
+        }
+        const [allCropPhenos, allCropMis] = await Promise.all([
+            smtPrimaryPhenostageModel.find(phenoPreloadFilter).lean(),
+            smtMorphologicalIncidenceModel.find(miPreloadFilter).lean(),
+        ]);
+
+        const phenosByLowerName = new Map();
+        for (const p of allCropPhenos) {
+            const k = (p.phenostage || '').trim().toLowerCase();
+            if (!k) continue;
+            if (!phenosByLowerName.has(k)) phenosByLowerName.set(k, []);
+            phenosByLowerName.get(k).push(p);
+        }
+
+        const misByLowerName = new Map();
+        for (const m of allCropMis) {
+            const k = (m.morphological_incidence || '').trim().toLowerCase();
+            if (!k) continue;
+            if (!misByLowerName.has(k)) misByLowerName.set(k, []);
+            misByLowerName.get(k).push(m);
+        }
+
+        const resolvePhenoInMemory = (name, seasonId) => {
+            const list = phenosByLowerName.get((name || '').trim().toLowerCase());
+            if (!list || !list.length) return null;
+            if (seasonId) {
+                const sMatch = list.find(p => Number(p.crop_acz_season_id) === Number(seasonId));
+                if (sMatch) return sMatch;
+            }
+            return list[0];
+        };
+
+        const resolveMiInMemory = (name, primaryId, secondaryId, seasonId) => {
+            const list = misByLowerName.get((name || '').trim().toLowerCase());
+            if (!list || !list.length) return null;
+            const pIdStr = primaryId ? String(primaryId) : '';
+            const sIdStr = secondaryId ? String(secondaryId) : '';
+            if (pIdStr) {
+                const byPheno = list.filter(m =>
+                    String(m.primary_phenostage_id || '') === pIdStr &&
+                    (!sIdStr || String(m.secondary_phenostage_id || '') === sIdStr)
+                );
+                if (byPheno.length) {
+                    if (seasonId) {
+                        const sMatch = byPheno.find(m => Number(m.crop_acz_season_id) === Number(seasonId));
+                        if (sMatch) return sMatch;
+                    }
+                    return byPheno[0];
+                }
+            }
+            if (seasonId) {
+                const sMatch = list.find(m => Number(m.crop_acz_season_id) === Number(seasonId));
+                if (sMatch) return sMatch;
+            }
+            return list[0];
+        };
+
         // Fan-out: build insert rows for each selected season (single or multi)
         for (const targetSeason of seasonsList) {
         const collectErrors = (targetSeason === seasonsList[0]);
@@ -5717,22 +5784,9 @@ const importSymptomsDataCsvWeb = async (req, res) => {
                 }
             }
 
-            // 🔹 1. PHENOSTAGE (Carry forward if empty) — prefer season-matched doc
+            // 🔹 1. PHENOSTAGE (Carry forward if empty) — in-memory lookup (prefer season-matched doc)
             if (phenostage !== '') {
-                currentPhenostageData = null;
-                if (targetSeason.crop_acz_season_id) {
-                    currentPhenostageData = await smtPrimaryPhenostageModel.findOne({
-                        crop_id,
-                        crop_acz_season_id: Number(targetSeason.crop_acz_season_id),
-                        phenostage: { $regex: new RegExp(`^${escapeRegex(phenostage)}$`, 'i') }
-                    });
-                }
-                if (!currentPhenostageData) {
-                    currentPhenostageData = await smtPrimaryPhenostageModel.findOne({
-                        crop_id,
-                        phenostage: { $regex: new RegExp(`^${escapeRegex(phenostage)}$`, 'i') }
-                    });
-                }
+                currentPhenostageData = resolvePhenoInMemory(phenostage, targetSeason.crop_acz_season_id);
 
                 if (!currentPhenostageData) {
                     if (collectErrors) errors.push(`Row ${rowNumber}: Phenostage '${phenostage}' not found in DB`);
@@ -5746,41 +5800,14 @@ const importSymptomsDataCsvWeb = async (req, res) => {
                 if (collectErrors) errors.push(`Row ${rowNumber}: phenostage missing`);
             }
 
-            // 🔹 2. MORPHOLOGICAL INCIDENCE (Carry forward if empty) — prefer season-matched doc
+            // 🔹 2. MORPHOLOGICAL INCIDENCE (Carry forward if empty) — in-memory lookup (prefer season-matched doc)
             if (morphological_incidence !== '') {
-                currentMiData = null;
-                if (currentPrimaryPhenostageId) {
-                    let miQuery = {
-                        crop_id,
-                        primary_phenostage_id: currentPrimaryPhenostageId,
-                        morphological_incidence: { $regex: new RegExp(`^${escapeRegex(morphological_incidence)}$`, 'i') }
-                    };
-                    if (currentSecondaryPhenostageId) {
-                        miQuery.secondary_phenostage_id = currentSecondaryPhenostageId;
-                    }
-                    if (targetSeason.crop_acz_season_id) {
-                        miQuery.crop_acz_season_id = Number(targetSeason.crop_acz_season_id);
-                    }
-                    currentMiData = await smtMorphologicalIncidenceModel.findOne(miQuery);
-                    if (!currentMiData && targetSeason.crop_acz_season_id) {
-                        delete miQuery.crop_acz_season_id;
-                        currentMiData = await smtMorphologicalIncidenceModel.findOne(miQuery);
-                    }
-                }
-                if (!currentMiData) {
-                    let fallbackMiQuery = {
-                        crop_id,
-                        morphological_incidence: { $regex: new RegExp(`^${escapeRegex(morphological_incidence)}$`, 'i') }
-                    };
-                    if (targetSeason.crop_acz_season_id) {
-                        fallbackMiQuery.crop_acz_season_id = Number(targetSeason.crop_acz_season_id);
-                    }
-                    currentMiData = await smtMorphologicalIncidenceModel.findOne(fallbackMiQuery);
-                    if (!currentMiData && targetSeason.crop_acz_season_id) {
-                        delete fallbackMiQuery.crop_acz_season_id;
-                        currentMiData = await smtMorphologicalIncidenceModel.findOne(fallbackMiQuery);
-                    }
-                }
+                currentMiData = resolveMiInMemory(
+                    morphological_incidence,
+                    currentPrimaryPhenostageId,
+                    currentSecondaryPhenostageId,
+                    targetSeason.crop_acz_season_id
+                );
 
                 if (!currentMiData) {
                     if (collectErrors) errors.push(`Row ${rowNumber}: Morphological Incidence '${morphological_incidence}' not found in DB`);
@@ -6103,49 +6130,35 @@ const importSymptomsDataCsvWeb = async (req, res) => {
         };
 
         if (targetMiDoc) {
-            await smtSymptomsModel.deleteMany(applySeasonScope({
-                crop_id,
-                morphological_incidence_id: targetMiDoc._id
-            }));
-            await smtStressModel.deleteMany(applySeasonScope({
-                crop_id,
-                morphological_incidence_id: targetMiDoc._id
-            }));
-            await smtRemedialMeasureModel.deleteMany(applySeasonScope({
-                crop_id,
-                morphological_incidence_id: targetMiDoc._id
-            }));
+            await Promise.all([
+                smtSymptomsModel.deleteMany(applySeasonScope({ crop_id, morphological_incidence_id: targetMiDoc._id })),
+                smtStressModel.deleteMany(applySeasonScope({ crop_id, morphological_incidence_id: targetMiDoc._id })),
+                smtRemedialMeasureModel.deleteMany(applySeasonScope({ crop_id, morphological_incidence_id: targetMiDoc._id })),
+            ]);
         } else if (targetPhenostageDoc) {
-            await smtSymptomsModel.deleteMany(applySeasonScope({
-                crop_id,
-                primary_phenostage_id: targetPhenostageDoc._id
-            }));
-            await smtStressModel.deleteMany(applySeasonScope({
-                crop_id,
-                primary_phenostage_id: targetPhenostageDoc._id
-            }));
-            await smtRemedialMeasureModel.deleteMany(applySeasonScope({
-                crop_id,
-                primary_phenostage_id: targetPhenostageDoc._id
-            }));
+            await Promise.all([
+                smtSymptomsModel.deleteMany(applySeasonScope({ crop_id, primary_phenostage_id: targetPhenostageDoc._id })),
+                smtStressModel.deleteMany(applySeasonScope({ crop_id, primary_phenostage_id: targetPhenostageDoc._id })),
+                smtRemedialMeasureModel.deleteMany(applySeasonScope({ crop_id, primary_phenostage_id: targetPhenostageDoc._id })),
+            ]);
         } else {
-            await smtSymptomsModel.deleteMany(applySeasonScope({ crop_id }));
-            await smtStressModel.deleteMany(applySeasonScope({ crop_id }));
-            await smtRemedialMeasureModel.deleteMany(applySeasonScope({ crop_id }));
+            await Promise.all([
+                smtSymptomsModel.deleteMany(applySeasonScope({ crop_id })),
+                smtStressModel.deleteMany(applySeasonScope({ crop_id })),
+                smtRemedialMeasureModel.deleteMany(applySeasonScope({ crop_id })),
+            ]);
         }
 
-        // 🔥 STEP 4: INSERT ALL
-        if (symptomsBulk.length) {
-            await smtSymptomsModel.insertMany(symptomsBulk);
-        }
-        if (stressBulk.length) {
-            await smtStressModel.insertMany(stressBulk);
-        }
-        if (rmBulk.length) {
-            await smtRemedialMeasureModel.insertMany(rmBulk);
-        }
+        // 🔥 STEP 4: INSERT ALL IN PARALLEL
+        await Promise.all([
+            symptomsBulk.length ? smtSymptomsModel.insertMany(symptomsBulk, { ordered: false }) : Promise.resolve(),
+            stressBulk.length ? smtStressModel.insertMany(stressBulk, { ordered: false }) : Promise.resolve(),
+            rmBulk.length ? smtRemedialMeasureModel.insertMany(rmBulk, { ordered: false }) : Promise.resolve(),
+        ]);
 
-        await autoUpdateCategoryAndDosage(crop_id);
+        setImmediate(() => {
+            autoUpdateCategoryAndDosage(crop_id).catch(err => console.error('[SMT Symptoms] Background update failed:', err));
+        });
 
         const seasonCount = seasonsList.length;
         return res.send({
@@ -8021,6 +8034,10 @@ const importExternalInfluencersDataCsvWeb = async (req, res) => {
     try {
 
         const { crop_id } = req.body;
+        const rawAczId = req.body.acz_id;
+        const parsedAczId = (rawAczId !== undefined && rawAczId !== null && rawAczId !== '' && rawAczId !== 'null' && rawAczId !== 'undefined' && !Number.isNaN(Number(rawAczId)) && Number(rawAczId) >= 0)
+            ? Number(rawAczId)
+            : null;
         let validationErrors = [];
         const objectsToInsert = [];
 
@@ -8076,15 +8093,42 @@ const importExternalInfluencersDataCsvWeb = async (req, res) => {
                 let currentPhenostageId = '';
                 ei_main_obj = null;
 
+                // Pre-fetch phenostages & symptoms for this crop once (eliminates N+1 queries inside row loop)
+                const eiPhenoFilter = { crop_id, is_deleted: { $ne: true } };
+                const eiSymFilter = { crop_id, is_deleted: { $ne: true } };
+                if (parsedAczId !== null) {
+                    eiPhenoFilter.$or = [{ acz_id: parsedAczId }, { acz_id: null }, { acz_id: { $exists: false } }];
+                    eiSymFilter.$or = [{ acz_id: parsedAczId }, { acz_id: null }, { acz_id: { $exists: false } }];
+                }
+                const [eiCropPhenos, eiCropSymptoms] = await Promise.all([
+                    smtPrimaryPhenostageModel.find(eiPhenoFilter).lean(),
+                    smtSymptomsModel.find(eiSymFilter).select('_id symptom_uid symptom_name primary_phenostage_id secondary_phenostage_id acz_id').lean(),
+                ]);
+
+                const eiPhenoByLowerName = new Map();
+                for (const p of eiCropPhenos) {
+                    const k = (p.phenostage || '').trim().toLowerCase();
+                    if (!k) continue;
+                    if (!eiPhenoByLowerName.has(k)) eiPhenoByLowerName.set(k, p);
+                    else if (parsedAczId !== null && Number(p.acz_id) === parsedAczId && Number(eiPhenoByLowerName.get(k).acz_id) !== parsedAczId) {
+                        eiPhenoByLowerName.set(k, p);
+                    }
+                }
+
+                const eiSymByUid = new Map();
+                for (const s of eiCropSymptoms) {
+                    const uid = (s.symptom_uid || '').trim();
+                    if (!uid) continue;
+                    if (!eiSymByUid.has(uid)) eiSymByUid.set(uid, []);
+                    eiSymByUid.get(uid).push(s);
+                }
+
                 for (let i = 0; i < response.length; i++) {
                     const { ...externalinfluencersBody } = response[i];
 
                     if (externalinfluencersBody.phenostage && externalinfluencersBody.phenostage.trim() != '') {
                         const phenoStr = externalinfluencersBody.phenostage.trim();
-                        const getPhenostageData = await smtPrimaryPhenostageModel.findOne({
-                            crop_id,
-                            phenostage: { $regex: new RegExp(`^${escapeRegex(phenoStr)}$`, 'i') }
-                        });
+                        const getPhenostageData = eiPhenoByLowerName.get(phenoStr.toLowerCase()) || null;
 
                         if (!getPhenostageData) {
                             validationErrors.push(
@@ -8113,9 +8157,14 @@ const importExternalInfluencersDataCsvWeb = async (req, res) => {
                                 objectsToInsert.push({ ...ei_main_obj });
                             }
 
+                            const rowAczId = parsedAczId !== null
+                                ? parsedAczId
+                                : (getPhenostageData.acz_id !== undefined && getPhenostageData.acz_id !== null ? Number(getPhenostageData.acz_id) : null);
+
                             // create new object
                             ei_main_obj = {
                                 crop_id: crop_id,
+                                acz_id: rowAczId,
                                 primary_phenostage_id: primary_phenostage_id,
                                 primary_phenostage_name: externalinfluencersBody.phenostage,
                                 secondary_phenostage_id: secondary_phenostage_id || null,
@@ -8173,42 +8222,30 @@ const importExternalInfluencersDataCsvWeb = async (req, res) => {
                         continue;
                     }
 
-                    // get symptom data from UID
-                    let symptomData = [];
-
+                    // get symptom data from UID (in-memory lookup)
+                    const symUid = (externalinfluencersBody.symptom_uid || '').trim();
+                    const symCandidates = eiSymByUid.get(symUid) || [];
+                    let matchedSym = null;
                     if (secondary_phenostage_id) {
-                        symptomData = await smtSymptomsModel.find({
-                            symptom_uid: { $eq: externalinfluencersBody.symptom_uid },
-                            secondary_phenostage_id: { $eq: secondary_phenostage_id }
-                        });
-                    } else {
-                        symptomData = await smtSymptomsModel.find({
-                            symptom_uid: { $eq: externalinfluencersBody.symptom_uid },
-                            primary_phenostage_id: { $eq: primary_phenostage_id }
-                        });
+                        matchedSym = symCandidates.find(s => String(s.secondary_phenostage_id || '') === String(secondary_phenostage_id));
+                    } else if (primary_phenostage_id) {
+                        matchedSym = symCandidates.find(s => String(s.primary_phenostage_id || '') === String(primary_phenostage_id));
+                    }
+                    if (!matchedSym && symCandidates.length) {
+                        matchedSym = symCandidates[0];
                     }
 
                     let symptom_id = '';
                     let symptom_name = '';
 
-                    if (symptomData && symptomData.length) {
-                        symptom_id = symptomData[0]._id;
-                        symptom_name = symptomData[0].symptom_name;
+                    if (matchedSym) {
+                        symptom_id = matchedSym._id;
+                        symptom_name = matchedSym.symptom_name;
                     } else {
-                        // fallback lookup by UID only (old behavior)
-                        symptomData = await smtSymptomsModel.find({
-                            symptom_uid: { $eq: externalinfluencersBody.symptom_uid }
-                        });
-
-                        if (symptomData && symptomData.length) {
-                            symptom_id = symptomData[0]._id;
-                            symptom_name = symptomData[0].symptom_name;
-                        } else {
-                            validationErrors.push(
-                                `Symptom UID not found: ${externalinfluencersBody.symptom_uid} at row ${i + 2}`
-                            );
-                            continue;
-                        }
+                        validationErrors.push(
+                            `Symptom UID not found: ${externalinfluencersBody.symptom_uid} at row ${i + 2}`
+                        );
+                        continue;
                     }
 
                     const eiType = String(externalinfluencersBody.type || '').trim().toLowerCase();
@@ -8232,13 +8269,14 @@ const importExternalInfluencersDataCsvWeb = async (req, res) => {
                     });
                 }
 
-                // DELETE OLD EXTERNAL INFLUENCERS DATA FOR THIS CROP (only after validation passes)
-                await smtExternalInfluencersModel.deleteMany({
-                    crop_id: crop_id
-                });
+                // DELETE OLD EXTERNAL INFLUENCERS DATA FOR THIS CROP + ACZ (only after validation passes)
+                const deleteFilter = parsedAczId !== null
+                    ? { crop_id: crop_id, acz_id: parsedAczId }
+                    : { crop_id: crop_id, $or: [{ acz_id: null }, { acz_id: 0 }, { acz_id: { $exists: false } }] };
+                await smtExternalInfluencersModel.deleteMany(deleteFilter);
 
                 if (objectsToInsert.length) {
-                    await smtExternalInfluencersModel.insertMany(objectsToInsert);
+                    await smtExternalInfluencersModel.insertMany(objectsToInsert, { ordered: false });
                 }
 
                 return res.send({ status: 200, success: true, message: '5. External Influencers Data CSV Imported' });
