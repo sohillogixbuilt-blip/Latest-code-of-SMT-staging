@@ -1,3 +1,4 @@
+const fs = require('fs');
 const csv = require('csvtojson');
 const { smtCropsModel, smtPrimaryPhenostageModel, smtMorphologicalIncidenceModel, smtSymptomsModel, smtStressModel, smtRemedialMeasureModel, smtExternalInfluencersModel, smtCategoryModel, commonChemicalBrandImageModel } = require('../models/index.js');
 const { get } = require('mongoose');
@@ -8722,9 +8723,77 @@ const parseNonChemicalSeasonsList = (body) => {
     return seasonsList;
 };
 
+const normNonChemicalLookupKey = (val) => String(val || '')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase();
+
+const resolveNonChemicalPhenostageFromMap = (phenosByKey, phenostageName, rowSeasonId, aczId) => {
+    const candidates = phenosByKey.get(normNonChemicalLookupKey(phenostageName));
+    if (!candidates || !candidates.length) return null;
+
+    if (rowSeasonId && aczId) {
+        const tier1 = candidates.find((p) =>
+            Number(p.acz_id) === Number(aczId) &&
+            Number(p.crop_acz_season_id) === Number(rowSeasonId)
+        );
+        if (tier1) return tier1;
+    }
+    if (rowSeasonId) {
+        const tier2 = candidates.find((p) => Number(p.crop_acz_season_id) === Number(rowSeasonId));
+        if (tier2) return tier2;
+    }
+    return candidates[0];
+};
+
+const resolveNonChemicalStressFromMap = (stressesByKey, stressName, primaryPhenoId, secondaryPhenoId, rowSeasonId, aczId) => {
+    const candidates = stressesByKey.get(normNonChemicalLookupKey(stressName));
+    if (!candidates || !candidates.length) return null;
+
+    const pIdStr = String(primaryPhenoId || '');
+    const sIdStr = String(secondaryPhenoId || '');
+    const baseMatches = candidates.filter((s) =>
+        String(s.primary_phenostage_id || '') === pIdStr &&
+        (!sIdStr || String(s.secondary_phenostage_id || '') === sIdStr)
+    );
+    if (!baseMatches.length) return null;
+
+    if (rowSeasonId && aczId) {
+        const tier1 = baseMatches.find((s) =>
+            Number(s.acz_id) === Number(aczId) &&
+            Number(s.crop_acz_season_id) === Number(rowSeasonId)
+        );
+        if (tier1) return tier1;
+    }
+    if (rowSeasonId) {
+        const tier2 = baseMatches.find((s) => Number(s.crop_acz_season_id) === Number(rowSeasonId));
+        if (tier2) return tier2;
+    }
+    return baseMatches[0];
+};
+
+const buildExistingRmDedupKey = (parts, includeSeason) => {
+    const base = [
+        String(parts.primary_phenostage_id ?? ''),
+        String(parts.secondary_phenostage_id ?? ''),
+        String(parts.morphological_incidence_id ?? ''),
+        String(parts.symptom_id ?? ''),
+        String(parts.stress_id ?? ''),
+        String(parts.category_id ?? ''),
+        String(parts.subcategory_id ?? ''),
+        String(parts.remedial_measure_heading ?? ''),
+        String(parts.remedial_measure_name ?? '')
+    ];
+    if (includeSeason) {
+        base.push(parts.crop_acz_season_id !== null && parts.crop_acz_season_id !== undefined ? String(parts.crop_acz_season_id) : '');
+    }
+    return base.join('\u0001');
+};
+
 const importPreventiveAndCurativeNonChemicalDataCsvWeb = async (req, res) => {
+    const uploadedFilePath = req.file && req.file.path ? req.file.path : null;
     try {
-        if (!req.file || !req.file.path) {
+        if (!uploadedFilePath) {
             return res.status(400).json({
                 success: false,
                 message: 'CSV file is required',
@@ -8745,7 +8814,28 @@ const importPreventiveAndCurativeNonChemicalDataCsvWeb = async (req, res) => {
         const ccn_id = req.body.ccn_id ? Number(req.body.ccn_id) : null;
         const seasonsList = parseNonChemicalSeasonsList(req.body);
 
-        const rawResponse = await csv().fromFile(req.file.path);
+        // Parse CSV & preload all crop master collections + existing non-chemical keys in parallel
+        const [rawResponse, allCategories, allCropPhenos, allCropStresses, existingNonChemRms] = await Promise.all([
+            csv().fromFile(uploadedFilePath),
+            smtCategoryModel.find({})
+                .select('_id name parent_id')
+                .lean(),
+            smtPrimaryPhenostageModel.find({ crop_id, is_deleted: { $ne: true } })
+                .select('_id parent_id phenostage season crop_acz_season_id acz_id ccn_id')
+                .lean(),
+            smtStressModel.find({ crop_id })
+                .select('_id primary_phenostage_id secondary_phenostage_id morphological_incidence_id symptom_id stress_name season crop_acz_season_id acz_id ccn_id')
+                .lean(),
+            smtRemedialMeasureModel.find({
+                crop_id,
+                category_id: { $ne: null },
+                subcategory_id: { $ne: null },
+                remedial_measure_heading: { $nin: [null, ''] }
+            })
+                .select('_id crop_acz_season_id primary_phenostage_id secondary_phenostage_id morphological_incidence_id symptom_id stress_id category_id subcategory_id remedial_measure_heading remedial_measure_name')
+                .lean()
+        ]);
+
         const normalizedRows = Array.isArray(rawResponse) ? rawResponse.map(normalizeNonChemicalCsvRow) : [];
 
         const headerErrors = validateNonChemicalCsvHeaders(normalizedRows);
@@ -8757,28 +8847,14 @@ const importPreventiveAndCurativeNonChemicalDataCsvWeb = async (req, res) => {
             });
         }
 
-        console.log('=====================================================');
-        console.log('[SMT Non-Chemical] crop_id:', crop_id, 'seasonsList:', seasonsList);
-
-        // Preventive and Curative Category and Sub Category ids
-        const get_preventive_category_id = await smtCategoryModel.findOne({
-            name: { $regex: /^preventive$/i }
-        });
-        const get_curative_category_id = await smtCategoryModel.findOne({
-            name: { $regex: /^curative$/i }
-        });
-
+        // Resolve Preventive and Curative Category / Subcategory IDs from preloaded list
+        const get_preventive_category_id = allCategories.find((c) => /^preventive$/i.test(String(c.name || '')));
+        const get_curative_category_id = allCategories.find((c) => /^curative$/i.test(String(c.name || '')));
         const get_preventive_subcategory_id = get_preventive_category_id
-            ? await smtCategoryModel.findOne({
-                name: { $regex: /^non-chemical$/i },
-                parent_id: { $eq: get_preventive_category_id._id }
-            })
+            ? allCategories.find((c) => /^non-chemical$/i.test(String(c.name || '')) && String(c.parent_id || '') === String(get_preventive_category_id._id))
             : null;
         const get_curative_subcategory_id = get_curative_category_id
-            ? await smtCategoryModel.findOne({
-                name: { $regex: /^non-chemical$/i },
-                parent_id: { $eq: get_curative_category_id._id }
-            })
+            ? allCategories.find((c) => /^non-chemical$/i.test(String(c.name || '')) && String(c.parent_id || '') === String(get_curative_category_id._id))
             : null;
 
         if (!get_preventive_category_id || !get_preventive_subcategory_id || !get_curative_category_id || !get_curative_subcategory_id) {
@@ -8787,6 +8863,30 @@ const importPreventiveAndCurativeNonChemicalDataCsvWeb = async (req, res) => {
                 message: 'Preventive/Curative non-chemical category configuration not found in master data',
                 errors: ['Preventive/Curative non-chemical category configuration not found in tbl_categories']
             });
+        }
+
+        // Build O(1) lookup maps for phenostages, stresses, and existing non-chemical RM duplicates
+        const phenosByKey = new Map();
+        for (const p of allCropPhenos) {
+            const k = normNonChemicalLookupKey(p.phenostage);
+            if (!k) continue;
+            if (!phenosByKey.has(k)) phenosByKey.set(k, []);
+            phenosByKey.get(k).push(p);
+        }
+
+        const stressesByKey = new Map();
+        for (const s of allCropStresses) {
+            const k = normNonChemicalLookupKey(s.stress_name);
+            if (!k) continue;
+            if (!stressesByKey.has(k)) stressesByKey.set(k, []);
+            stressesByKey.get(k).push(s);
+        }
+
+        const existingWithSeasonSet = new Set();
+        const existingWithoutSeasonSet = new Set();
+        for (const doc of existingNonChemRms) {
+            existingWithSeasonSet.add(buildExistingRmDedupKey(doc, true));
+            existingWithoutSeasonSet.add(buildExistingRmDedupKey(doc, false));
         }
 
         const errors = [];
@@ -8807,7 +8907,20 @@ const importPreventiveAndCurativeNonChemicalDataCsvWeb = async (req, res) => {
             return val !== undefined && val !== null ? String(val).trim() : '';
         };
 
-        // Fan-out: validate and stage inserts for each selected season
+        const categories = [
+            {
+                name: 'preventive',
+                category_id: get_preventive_category_id._id,
+                subcategory_id: get_preventive_subcategory_id._id
+            },
+            {
+                name: 'curative',
+                category_id: get_curative_category_id._id,
+                subcategory_id: get_curative_subcategory_id._id
+            }
+        ];
+
+        // Fan-out: validate and stage inserts for each selected season (zero DB queries inside loop)
         for (const targetSeason of seasonsList) {
             const row_season_id = (targetSeason.crop_acz_season_id !== null && targetSeason.crop_acz_season_id !== undefined)
                 ? Number(targetSeason.crop_acz_season_id)
@@ -8825,14 +8938,14 @@ const importPreventiveAndCurativeNonChemicalDataCsvWeb = async (req, res) => {
                 const phenostage = readTrimmed(row, 'phenostage');
                 const stress_name = readTrimmed(row, 'stress_name');
 
-                // Check whether this row contains any non-chemical heading/description cells
                 let rowHasMeasureContent = false;
                 for (const categoryPrefix of ['preventive', 'curative']) {
                     for (let rm_index = 1; rm_index <= 10; rm_index++) {
-                        if (readTrimmed(row, `${categoryPrefix}_${rm_index}_heading`) !== '' ||
-                            readTrimmed(row, `${categoryPrefix}_${rm_index}_description`) !== '') {
+                        const headingCell = readTrimmed(row, `${categoryPrefix}_${rm_index}_heading`);
+                        const descCell = readTrimmed(row, `${categoryPrefix}_${rm_index}_description`);
+                        if (headingCell !== '' || descCell !== '') {
                             rowHasMeasureContent = true;
-                            if (readTrimmed(row, `${categoryPrefix}_${rm_index}_heading`) !== '') {
+                            if (headingCell !== '') {
                                 hasHeadingData = true;
                             }
                             break;
@@ -8846,41 +8959,14 @@ const importPreventiveAndCurativeNonChemicalDataCsvWeb = async (req, res) => {
                     continue;
                 }
 
-                // 1. Resolve Phenostage (carry forward when blank on grouped stress rows)
+                // 1. Resolve Phenostage in memory (carry forward when blank on grouped stress rows)
                 if (phenostage !== '') {
-                    const phenoRegex = { $regex: new RegExp(`^${escapeRegex(phenostage)}$`, 'i') };
-                    let getPrimaryPhenostageData = [];
-
-                    if (row_season_id && acz_id) {
-                        getPrimaryPhenostageData = await smtPrimaryPhenostageModel.find({
-                            crop_id: { $eq: crop_id },
-                            acz_id,
-                            crop_acz_season_id: row_season_id,
-                            phenostage: phenoRegex,
-                            is_deleted: { $ne: true }
-                        });
-                    }
-                    if (!getPrimaryPhenostageData.length && row_season_id) {
-                        getPrimaryPhenostageData = await smtPrimaryPhenostageModel.find({
-                            crop_id: { $eq: crop_id },
-                            crop_acz_season_id: row_season_id,
-                            phenostage: phenoRegex,
-                            is_deleted: { $ne: true }
-                        });
-                    }
-                    if (!getPrimaryPhenostageData.length) {
-                        getPrimaryPhenostageData = await smtPrimaryPhenostageModel.find({
-                            crop_id: { $eq: crop_id },
-                            phenostage: phenoRegex,
-                            is_deleted: { $ne: true }
-                        });
-                    }
-
-                    if (getPrimaryPhenostageData.length) {
-                        currentPhenostageDoc = getPrimaryPhenostageData[0];
-                        primary_phenostage_id = currentPhenostageDoc.parent_id || currentPhenostageDoc._id;
-                        secondary_phenostage_id = currentPhenostageDoc.parent_id ? currentPhenostageDoc._id : '';
-                        currentPhenostageName = currentPhenostageDoc.phenostage || phenostage;
+                    const matchedPheno = resolveNonChemicalPhenostageFromMap(phenosByKey, phenostage, row_season_id, acz_id);
+                    if (matchedPheno) {
+                        currentPhenostageDoc = matchedPheno;
+                        primary_phenostage_id = matchedPheno.parent_id || matchedPheno._id;
+                        secondary_phenostage_id = matchedPheno.parent_id ? matchedPheno._id : '';
+                        currentPhenostageName = matchedPheno.phenostage || phenostage;
                     } else {
                         currentPhenostageDoc = null;
                         primary_phenostage_id = '';
@@ -8894,7 +8980,7 @@ const importPreventiveAndCurativeNonChemicalDataCsvWeb = async (req, res) => {
                     continue;
                 }
 
-                // 2. Resolve Stress
+                // 2. Resolve Stress in memory
                 if (!stress_name) {
                     if (rowHasMeasureContent) {
                         addError(`Row ${rowNumber}: stress_name is missing under phenostage '${currentPhenostageName}'`);
@@ -8902,40 +8988,20 @@ const importPreventiveAndCurativeNonChemicalDataCsvWeb = async (req, res) => {
                     continue;
                 }
 
-                const stressRegex = { $regex: new RegExp(`^${escapeRegex(stress_name)}$`, 'i') };
-                const baseStressQuery = {
-                    crop_id: { $eq: crop_id },
-                    primary_phenostage_id: { $eq: primary_phenostage_id },
-                    stress_name: stressRegex
-                };
-                if (secondary_phenostage_id) {
-                    baseStressQuery.secondary_phenostage_id = secondary_phenostage_id;
-                }
+                const stressDoc = resolveNonChemicalStressFromMap(
+                    stressesByKey,
+                    stress_name,
+                    primary_phenostage_id,
+                    secondary_phenostage_id,
+                    row_season_id,
+                    acz_id
+                );
 
-                let getStressData = [];
-                if (row_season_id && acz_id) {
-                    getStressData = await smtStressModel.find({
-                        ...baseStressQuery,
-                        acz_id,
-                        crop_acz_season_id: row_season_id
-                    });
-                }
-                if (!getStressData.length && row_season_id) {
-                    getStressData = await smtStressModel.find({
-                        ...baseStressQuery,
-                        crop_acz_season_id: row_season_id
-                    });
-                }
-                if (!getStressData.length) {
-                    getStressData = await smtStressModel.find({ ...baseStressQuery });
-                }
-
-                if (!getStressData.length) {
+                if (!stressDoc) {
                     addError(`Row ${rowNumber}: Stress '${stress_name}' not found in tbl_smt_stresses under phenostage '${currentPhenostageName}'`);
                     continue;
                 }
 
-                const stressDoc = getStressData[0];
                 const resolved_secondary_phenostage_id = stressDoc.secondary_phenostage_id !== undefined
                     ? stressDoc.secondary_phenostage_id
                     : secondary_phenostage_id;
@@ -8948,19 +9014,6 @@ const importPreventiveAndCurativeNonChemicalDataCsvWeb = async (req, res) => {
                 const resolved_season = row_season || stressDoc.season || (currentPhenostageDoc && currentPhenostageDoc.season ? currentPhenostageDoc.season : null);
                 const row_acz_id = acz_id || (stressDoc.acz_id ? Number(stressDoc.acz_id) : (currentPhenostageDoc && currentPhenostageDoc.acz_id ? Number(currentPhenostageDoc.acz_id) : null));
                 const row_ccn_id = ccn_id || (stressDoc.ccn_id ? Number(stressDoc.ccn_id) : (currentPhenostageDoc && currentPhenostageDoc.ccn_id ? Number(currentPhenostageDoc.ccn_id) : null));
-
-                const categories = [
-                    {
-                        name: 'preventive',
-                        category_id: get_preventive_category_id._id,
-                        subcategory_id: get_preventive_subcategory_id._id
-                    },
-                    {
-                        name: 'curative',
-                        category_id: get_curative_category_id._id,
-                        subcategory_id: get_curative_subcategory_id._id
-                    }
-                ];
 
                 for (const category of categories) {
                     for (let rm_index = 1; rm_index <= 10; rm_index++) {
@@ -8991,8 +9044,7 @@ const importPreventiveAndCurativeNonChemicalDataCsvWeb = async (req, res) => {
                             continue;
                         }
 
-                        const existsQuery = {
-                            crop_id,
+                        const existingCheckKey = buildExistingRmDedupKey({
                             primary_phenostage_id,
                             secondary_phenostage_id: resolved_secondary_phenostage_id,
                             morphological_incidence_id,
@@ -9001,13 +9053,15 @@ const importPreventiveAndCurativeNonChemicalDataCsvWeb = async (req, res) => {
                             category_id: category.category_id,
                             subcategory_id: category.subcategory_id,
                             remedial_measure_heading: headingVal,
-                            remedial_measure_name: descriptionVal
-                        };
-                        if (resolved_season_id !== null) {
-                            existsQuery.crop_acz_season_id = resolved_season_id;
-                        }
-                        const chkIsExists = await smtRemedialMeasureModel.findOne(existsQuery);
-                        if (chkIsExists) {
+                            remedial_measure_name: descriptionVal,
+                            crop_acz_season_id: resolved_season_id
+                        }, resolved_season_id !== null);
+
+                        const alreadyExists = resolved_season_id !== null
+                            ? existingWithSeasonSet.has(existingCheckKey)
+                            : existingWithoutSeasonSet.has(existingCheckKey);
+
+                        if (alreadyExists) {
                             seenBatchKeys.add(batchKey);
                             continue;
                         }
@@ -9100,10 +9154,19 @@ const importPreventiveAndCurativeNonChemicalDataCsvWeb = async (req, res) => {
             });
         }
 
-        const createdDocs = await smtRemedialMeasureModel.insertMany(pendingInserts);
-        const insertedCount = createdDocs.length;
+        let insertedCount = 0;
+        const INSERT_BATCH_SIZE = 500;
+        for (let i = 0; i < pendingInserts.length; i += INSERT_BATCH_SIZE) {
+            const batch = pendingInserts.slice(i, i + INSERT_BATCH_SIZE);
+            const createdDocs = await smtRemedialMeasureModel.insertMany(batch, { ordered: false });
+            insertedCount += createdDocs.length;
+        }
 
-        await autoUpdateCategoryAndDosage(crop_id);
+        setImmediate(() => {
+            autoUpdateCategoryAndDosage(crop_id).catch((err) => {
+                console.error('[SMT Non-Chemical] Background update failed:', err);
+            });
+        });
 
         const seasonCount = seasonsList.length;
         return res.send({
@@ -9122,6 +9185,10 @@ const importPreventiveAndCurativeNonChemicalDataCsvWeb = async (req, res) => {
             error_message: error.errorMessage || error.message,
             errors: [error.errorMessage || error.message || 'Failed to import Non-Chemical CSV']
         });
+    } finally {
+        if (uploadedFilePath) {
+            fs.promises.unlink(uploadedFilePath).catch(() => {});
+        }
     }
 };
 
